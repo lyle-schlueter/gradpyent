@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gradpyent"
-version = "0.9.5"
+version = "0.10.0"
 authors = [
     { name = "Lyle Schlueter", email = "lyle.schlueter@proton.me" },
 ]
@@ -13,7 +13,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
 ]
 keywords = [
@@ -23,7 +23,7 @@ keywords = [
     "rgb",
     "visualization",
 ]
-license = { text = "MIT" }
+license = { text = "BSD-3-Clause" }
 
 dependencies = [
 ]
@@ -42,6 +42,12 @@ docs = [
     "sphinx-rtd-theme",
 ]
 
+notebooks = [
+    "matplotlib",
+    "numpy",
+    "pandas",
+]
+
 [project.urls]
 Homepage = "https://github.com/lyle-schlueter/gradpyent"
 Documentation = "https://lyle-schlueter.github.io/gradpyent/"
@@ -50,6 +56,9 @@ Issues = "https://github.com/lyle-schlueter/gradpyent/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+gradpyent = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "6.0"
@@ -67,7 +76,7 @@ branch = false
 source = ["src"]
 
 [tool.coverage.report]
-fail_under = 40
+fail_under = 85
 skip_covered = true
 skip_empty = true
 omit = [
@@ -76,7 +85,7 @@ omit = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py312"
+target-version = "py310"  # matches requires-python minimum
 src = ["src"]
 
 [tool.ruff.lint]
@@ -86,5 +95,19 @@ ignore = [
     "D104", # Ignore missing docstring in public packages
     "D203",
     "D213",
-    "COM812"
+    "COM812",
+    "CPY001", # per-file copyright headers are unneeded boilerplate; LICENSE covers it
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "ANN001", # test parametrize args don't need type annotations
+    "ANN201", # test functions don't need return type annotations
+    "D103",   # test functions don't need docstrings
+    "S101",   # assert is the point of a test
+    "PT011",  # some parametrized cases exercise multiple distinct failure
+              # modes at once (bad length vs. bad hex vs. wrong type), so a
+              # single per-test match= isn't meaningful; narrower tests do use match=
+    "PLR2004", # comparing against literal color/position values is fine
+    "INP001", # tests/ is intentionally not a package
 ]

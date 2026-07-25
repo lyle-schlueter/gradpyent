@@ -13,7 +13,8 @@ def get_verified_color(arg: str | RGB | Sequence[int]) -> RGB:
     """Convert an input value to an RGB instance.
 
     Supported input types are:
-        - str: color name or HTML/KML hexadecimal color
+        - str: named color, "rgb(r,g,b)" string, HTML hex ("#RRGGBB"), or
+          KML hex ("AABBGGRR")
         - RGB: color instance (returned as-is)
         - sequence of three integers: RGB tuple or list
 
@@ -31,14 +32,21 @@ def get_verified_color(arg: str | RGB | Sequence[int]) -> RGB:
     raise ValueError(error) from None
 
 
+_RGB_STRING_RE = re.compile(
+    r"^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$",
+    re.IGNORECASE,
+)
+
+
 @get_verified_color.register
 def _(arg: str) -> RGB:
     """Return RGB object from a string representation.
 
     Supported string formats:
         - Named color (as in known colors)
+        - "rgb(R,G,B)" / "RGB(R,G,B)" (e.g. 'rgb(255,0,0)')
         - HTML hexadecimal (e.g. '#RRGGBB')
-        - KML hexadecimal (e.g. '#AARRGGBB')
+        - KML hexadecimal, no leading "#" (e.g. 'AABBGGRR')
 
     Args:
         arg (str): Color string.
@@ -51,20 +59,25 @@ def _(arg: str) -> RGB:
 
     """
     html_req_len = 7
-    kml_req_len = 9
+    kml_req_len = 8
     known_colors = colors.known_colors()
     if arg in known_colors:
         return known_colors[arg]
-    if arg.startswith("#"):
-        if len(arg) == html_req_len:
-            return _get_rgb_from_html(arg)
-        if len(arg) == kml_req_len:
-            return _get_rgb_from_kml(arg)
-        error = (
-            f'Color string "{arg}" must be of length 7 (HTML) or 9 (KML) including "#"'
-        )
-        raise ValueError(error) from None
-    error = f'Color string "{arg}" must be a named color or a valid hex string.'
+    match = _RGB_STRING_RE.match(arg.strip())
+    if match:
+        try:
+            return RGB(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+        except (TypeError, ValueError) as exc:
+            error = f'Could not parse "rgb(...)" string: "{arg}"'
+            raise ValueError(error) from exc
+    if arg.startswith("#") and len(arg) == html_req_len:
+        return _get_rgb_from_html(arg)
+    if len(arg) == kml_req_len:
+        return _get_rgb_from_kml(arg)
+    error = (
+        f'Color string "{arg}" must be a named color, "rgb(r,g,b)" string, '
+        f'HTML hex ("#RRGGBB"), or KML hex ("AABBGGRR").'
+    )
     raise ValueError(error) from None
 
 
@@ -132,10 +145,13 @@ def _get_rgb_from_html(code: str) -> RGB:
 
 
 def _get_rgb_from_kml(code: str) -> RGB:
-    """Extract RGB object from KML string (e.g. '#AARRGGBB').
+    """Extract RGB object from a KML color string (e.g. 'AABBGGRR').
+
+    KML colors are 8 hex characters with no leading "#", ordered alpha,
+    blue, green, red.
 
     Args:
-        code (str): KML color string (with alpha channel).
+        code (str): KML color string.
 
     Returns:
         RGB: Corresponding RGB object (alpha ignored).
@@ -144,28 +160,15 @@ def _get_rgb_from_kml(code: str) -> RGB:
         ValueError: If the format is invalid.
 
     """
-    max_input_len = 9
-    if not (code.startswith("#") and len(code) == max_input_len):
+    kml_len = 8
+    if len(code) != kml_len:
         error = f'Invalid KML color: "{code}".'
         raise ValueError(error) from None
     try:
-        return RGB(int(code[3:5], 16), int(code[5:7], 16), int(code[7:9], 16))
+        return RGB(int(code[6:8], 16), int(code[4:6], 16), int(code[2:4], 16))
     except Exception as exc:
         error = f"Could not parse KML RGB: {code}"
         raise ValueError(error) from exc
-
-
-def _verify_two_char_hex(code: str) -> bool:
-    """Verify if a string is a two character hex code.
-
-    Args:
-        code: hex string
-
-    Returns:
-        True if matched, else False
-
-    """
-    return bool(re.fullmatch(r"[0-9A-Fa-f]{2}", code))
 
 
 def _get_kml_from_rgb(rgb: RGB, opacity: float | None = 1.0) -> str:
@@ -176,7 +179,8 @@ def _get_kml_from_rgb(rgb: RGB, opacity: float | None = 1.0) -> str:
         opacity: Optionally, set opacity, 0-1
 
     Returns:
-        KML formatted color, with transparency #TTBBGGRR
+        KML formatted color: 8 hex characters, no leading "#", ordered
+        alpha, blue, green, red (AABBGGRR).
 
     """
     return (

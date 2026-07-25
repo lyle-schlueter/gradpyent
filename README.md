@@ -84,9 +84,11 @@ input_list = [-5, 0, 5, 10]  # Values outside 0-1 range
 
 - Jupyter notebook samples:
   - See the `notebooks` directory for more examples
+  - Install `gradpyent[notebooks]` for the extra dependencies the
+    notebooks use (matplotlib, numpy, pandas)
 
 ## License
-This project is licensed under the terms of the MIT license. See the [LICENSE.md](LICENSE.md) file for details.
+This project is licensed under the terms of the BSD 3-Clause license. See the [LICENSE](LICENSE) file for details.
 
 ## Code Quality
 > ruff format src/ tests/

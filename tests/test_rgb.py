@@ -12,7 +12,7 @@ def test_rgb_valid():
     assert rgb.blue == 30
 
 
-@pytest.mark.parametrize("value", [-1, 256, 3.5, "red"])
+@pytest.mark.parametrize("value", [-1, 256, 3.5, "red", True, False])
 def test_rgb_invalid_component(value):
     with pytest.raises((TypeError, ValueError)):
         RGB(value, 0, 0)
@@ -31,3 +31,8 @@ def test_rgb_equality_and_repr():
 def test_rgb_iter():
     r, g, b = RGB(1, 2, 3)
     assert (r, g, b) == (1, 2, 3)
+
+
+def test_rgb_hash():
+    assert hash(RGB(1, 2, 3)) == hash(RGB(1, 2, 3))
+    assert len({RGB(1, 2, 3), RGB(1, 2, 3), RGB(4, 5, 6)}) == 2
