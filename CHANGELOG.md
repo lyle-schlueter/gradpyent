@@ -17,24 +17,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   previously undocumented-but-broken.
 - `RGB` defined `__eq__` without `__hash__`, making instances
   unhashable; added a matching `__hash__`.
+- `RGB(True, False, True)` previously passed validation silently
+  (`bool` is a subclass of `int`); booleans are now rejected.
+- README's license link pointed at a nonexistent `LICENSE.md`; fixed
+  to point at the actual `LICENSE` file.
+- Sphinx docs failed to build cleanly: the Markdown README was being
+  parsed as raw RST (garbling code fences), its own in-page
+  table-of-contents links didn't resolve, and a `_static` directory
+  referenced in `conf.py` didn't exist. All fixed; docs now build
+  with zero warnings under `sphinx-build -W`.
 
 ### Added
 - `py.typed` marker (PEP 561) so type checkers recognize the package
   as typed.
+- `notebooks` optional-dependency extra (matplotlib, numpy, pandas)
+  so `notebooks/demo.ipynb` is actually runnable from a fresh install.
 
 ### Changed
 - **License changed from MIT to BSD 3-Clause.**
 - Bumped `actions/checkout`, `actions/setup-python`, `actions/cache`,
   `actions/upload-artifact`, `actions/download-artifact` to current
   major versions in CI workflows.
+- Widened the CI test matrix to include Python 3.13 and 3.14.
 - Raised the coverage `fail_under` floor from 40% to 85% to match
   actual coverage (~94%).
 - Added ruff `per-file-ignores` for `tests/` to cut lint noise from
-  test-only patterns (bare `assert`, missing test docstrings, etc.).
+  test-only patterns (bare `assert`, missing test docstrings, etc.);
+  disabled `CPY001` (per-file copyright headers) project-wide.
+- Corrected ruff's `target-version` from `py312` to `py310` to match
+  `requires-python`'s actual floor.
 
 ### Removed
 - Dead Python<3.8 `importlib_metadata` fallback in `__init__.py`
   (package requires Python >= 3.10).
+- Unused `_verify_two_char_hex` helper in `formats.py`.
 
 ## [0.9.5] - 2025-05-12
 ### Changed
