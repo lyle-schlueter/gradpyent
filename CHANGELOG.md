@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Fixed
+- KML string decoding swapped the red and blue channels, so a color
+  encoded to KML did not decode back to itself.
+- KML string parsing required a `#` prefix and 9 characters; it now
+  accepts the 8-character, no-`#` format that the encoder actually
+  produces (and that the README documents).
+- `gradient_start`/`gradient_end` string inputs now accept the
+  `"rgb(r,g,b)"` / `"RGB(r,g,b)"` format shown in the README; it was
+  previously undocumented-but-broken.
+- `RGB` defined `__eq__` without `__hash__`, making instances
+  unhashable; added a matching `__hash__`.
+
+### Added
+- `py.typed` marker (PEP 561) so type checkers recognize the package
+  as typed.
+
+### Changed
+- Bumped `actions/checkout`, `actions/setup-python`, `actions/cache`,
+  `actions/upload-artifact`, `actions/download-artifact` to current
+  major versions in CI workflows.
+- Raised the coverage `fail_under` floor from 40% to 85% to match
+  actual coverage (~94%).
+- Added ruff `per-file-ignores` for `tests/` to cut lint noise from
+  test-only patterns (bare `assert`, missing test docstrings, etc.).
+
+### Removed
+- Dead Python<3.8 `importlib_metadata` fallback in `__init__.py`
+  (package requires Python >= 3.10).
+
+## [0.9.5] - 2025-05-12
+### Changed
+- Docs/CI tweaks (`deploy-docs.yml`, `pyproject.toml`).
+
+## [0.9.4] - 2025-05-12
+### Changed
+- Docs/CI tweaks (`deploy-docs.yml`, `pyproject.toml`, `docs/gradpyent.rst`, `README.md`).
+
 ## [0.9.3] - 2025-05-12
 ### Changed
 - Require Python >= 3.10
