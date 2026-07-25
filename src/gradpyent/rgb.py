@@ -72,6 +72,10 @@ class RGB:
             and self._blue == other._blue
         )
 
+    def __hash__(self) -> int:
+        """Return a hash consistent with __eq__."""
+        return hash((self._red, self._green, self._blue))
+
     def __repr__(self) -> str:
         """Return the official string representation of the object."""
         return f"RGB({self._red}, {self._green}, {self._blue})"
