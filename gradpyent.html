@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gradpyent module &mdash; Gradpyent 0.9.5 documentation</title>
+  <title>gradpyent module &mdash; Gradpyent 0.10.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=61b282d3"></script>
+      <script src="_static/documentation_options.js?v=82662543"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -91,7 +91,7 @@
              
   <section id="module-gradpyent">
 <span id="gradpyent-module"></span><h1>gradpyent module<a class="headerlink" href="#module-gradpyent" title="Link to this heading"></a></h1>
-<p>Library.</p>
+<p>Generate color gradients from RGB, HTML, and KML color inputs.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="gradpyent.Gradient">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gradpyent.</span></span><span class="sig-name descname"><span class="pre">Gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gradient_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gradpyent.RGB" title="gradpyent.rgb.RGB"><span class="pre">RGB</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gradient_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gradpyent.RGB" title="gradpyent.rgb.RGB"><span class="pre">RGB</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/gradpyent/gradient.html#Gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gradpyent.Gradient" title="Link to this definition"></a></dt>
@@ -146,8 +146,8 @@
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>series</strong> (<em>Iterable</em>) – Numeric iterable (ints or floats).</p></li>
 <li><p><strong>fmt</strong> (<em>str</em>) – Output color format: “rgb” (default), “html”, or “kml”.</p></li>
-<li><p><strong>opacity</strong> (<em>float</em><em>, </em><em>optional</em>) – Opacity for KML, overrides constructor</p></li>
-<li><p><strong>set.</strong> (<em>value if</em>)</p></li>
+<li><p><strong>opacity</strong> (<em>float</em><em>, </em><em>optional</em>) – Opacity for KML, overrides constructor
+value if set.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -216,7 +216,8 @@
 <dd><p>Convert an input value to an RGB instance.</p>
 <dl class="simple">
 <dt>Supported input types are:</dt><dd><ul class="simple">
-<li><p>str: color name or HTML/KML hexadecimal color</p></li>
+<li><p>str: named color, “rgb(r,g,b)” string, HTML hex (“#RRGGBB”), or
+KML hex (“AABBGGRR”)</p></li>
 <li><p>RGB: color instance (returned as-is)</p></li>
 <li><p>sequence of three integers: RGB tuple or list</p></li>
 </ul>
@@ -242,8 +243,8 @@
 <dt class="sig sig-object py" id="gradpyent.known_colors">
 <span class="sig-prename descclassname"><span class="pre">gradpyent.</span></span><span class="sig-name descname"><span class="pre">known_colors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#gradpyent.RGB" title="gradpyent.rgb.RGB"><span class="pre">RGB</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/gradpyent/colors.html#known_colors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gradpyent.known_colors" title="Link to this definition"></a></dt>
 <dd><p>Return a dictionary mapping known color names to RGB values.</p>
-<p>The returned dictionary includes standard color names as keys and their
-corresponding RGB objects as values.</p>
+<p>Covers the 16 basic HTML/CSS color names (not the full 147-name
+extended/X11 palette).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Mapping of color name (lowercase) to corresponding RGB object.</p>
@@ -267,7 +268,7 @@ corresponding RGB objects as values.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, Lyle Schlueter.</p>
+    <p>&#169; Copyright 2021-2026, Lyle Schlueter.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
