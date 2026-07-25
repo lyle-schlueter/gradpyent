@@ -39,7 +39,7 @@ class RGB:
             ValueError: If not in [0, 255].
 
         """
-        if not isinstance(color, int):
+        if isinstance(color, bool) or not isinstance(color, int):
             error = f"color must be of type 'int', not '{type(color)}'"
             raise TypeError(error)
         if not RGB_VAL_MIN <= color <= RGB_VAL_MAX:
