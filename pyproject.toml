@@ -70,7 +70,7 @@ branch = false
 source = ["src"]
 
 [tool.coverage.report]
-fail_under = 40
+fail_under = 85
 skip_covered = true
 skip_empty = true
 omit = [
@@ -90,4 +90,16 @@ ignore = [
     "D203",
     "D213",
     "COM812"
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "ANN001", # test parametrize args don't need type annotations
+    "ANN201", # test functions don't need return type annotations
+    "D103",   # test functions don't need docstrings
+    "S101",   # assert is the point of a test
+    "PT006",  # comma-separated parametrize names are fine
+    "PT011",  # broad pytest.raises(ValueError) is fine for these tests
+    "PLR2004", # comparing against literal color/position values is fine
+    "INP001", # tests/ is intentionally not a package
 ]
