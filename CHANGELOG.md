@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as typed.
 
 ### Changed
+- **License changed from MIT to BSD 3-Clause.**
 - Bumped `actions/checkout`, `actions/setup-python`, `actions/cache`,
   `actions/upload-artifact`, `actions/download-artifact` to current
   major versions in CI workflows.
