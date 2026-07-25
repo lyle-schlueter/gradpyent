@@ -14,7 +14,7 @@ from gradpyent.rgb import RGB
 
 
 @pytest.mark.parametrize(
-    "arg,expected",
+    ("arg", "expected"),
     [
         ("#ffffff", RGB(255, 255, 255)),
         ("#000000", RGB(0, 0, 0)),
@@ -50,7 +50,7 @@ def test_get_verified_color_invalid(bad_arg):
 
 
 @pytest.mark.parametrize(
-    "code,result",
+    ("code", "result"),
     [("#112233", RGB(17, 34, 51)), ("#AABBCC", RGB(170, 187, 204))],
 )
 def test_get_rgb_from_html(code, result):
@@ -64,7 +64,7 @@ def test_get_rgb_from_html_bad(bad_code):
 
 
 @pytest.mark.parametrize(
-    "code,result",
+    ("code", "result"),
     [
         # KML byte order is AABBGGRR (alpha, blue, green, red), no leading '#'
         ("ff0000ff", RGB(255, 0, 0)),  # red
@@ -107,7 +107,7 @@ def test_get_kml_from_rgb_and_html():
 
 
 @pytest.mark.parametrize(
-    "fmt,expected",
+    ("fmt", "expected"),
     [("rgb", (10, 20, 30)), ("html", "#0a141e"), ("kml", "ff1e140a")],
 )
 def test_format_color_formats(fmt, expected):
@@ -120,5 +120,5 @@ def test_format_color_formats(fmt, expected):
 
 def test_format_color_invalid():
     rgb = RGB(1, 2, 3)
-    with pytest.raises(NotImplementedError):
+    with pytest.raises(NotImplementedError, match="is not available"):
         format_color(rgb, fmt="notarealformat")

@@ -98,8 +98,9 @@ ignore = [
     "ANN201", # test functions don't need return type annotations
     "D103",   # test functions don't need docstrings
     "S101",   # assert is the point of a test
-    "PT006",  # comma-separated parametrize names are fine
-    "PT011",  # broad pytest.raises(ValueError) is fine for these tests
+    "PT011",  # some parametrized cases exercise multiple distinct failure
+              # modes at once (bad length vs. bad hex vs. wrong type), so a
+              # single per-test match= isn't meaningful; narrower tests do use match=
     "PLR2004", # comparing against literal color/position values is fine
     "INP001", # tests/ is intentionally not a package
 ]

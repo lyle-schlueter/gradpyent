@@ -28,7 +28,7 @@ def test_gradient_invalid_opacity(opacity):
 
 
 @pytest.mark.parametrize(
-    "t,result",
+    ("t", "result"),
     [
         (0.0, RGB(0, 0, 0)),
         (1.0, RGB(10, 20, 30)),
@@ -55,7 +55,7 @@ def test_generate_basic():
 
 def test_generate_steps_too_low():
     g = Gradient((0, 0, 0), (255, 255, 255))
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="steps must be at least"):
         g.generate(1)
 
 
@@ -83,13 +83,13 @@ def test_get_gradient_series_const_series():
 
 def test_get_gradient_series_non_numeric():
     g = Gradient((0, 0, 0), (1, 1, 1))
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="must be numeric"):
         g.get_gradient_series(["a", "b"])
 
 
 def test_get_gradient_series_empty():
     g = Gradient((0, 0, 0), (1, 1, 1))
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Series is empty"):
         g.get_gradient_series([])
 
 
