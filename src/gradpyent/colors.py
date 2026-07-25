@@ -6,8 +6,8 @@ from gradpyent.rgb import RGB
 def known_colors() -> dict[str, RGB]:
     """Return a dictionary mapping known color names to RGB values.
 
-    The returned dictionary includes standard color names as keys and their
-    corresponding RGB objects as values.
+    Covers the 16 basic HTML/CSS color names (not the full 147-name
+    extended/X11 palette).
 
     Returns:
         Dict[str, RGB]: Mapping of color name (lowercase) to corresponding RGB object.

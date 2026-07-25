@@ -179,7 +179,8 @@ def _get_kml_from_rgb(rgb: RGB, opacity: float | None = 1.0) -> str:
         opacity: Optionally, set opacity, 0-1
 
     Returns:
-        KML formatted color, with transparency #TTBBGGRR
+        KML formatted color: 8 hex characters, no leading "#", ordered
+        alpha, blue, green, red (AABBGGRR).
 
     """
     return (

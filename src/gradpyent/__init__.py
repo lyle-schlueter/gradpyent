@@ -1,4 +1,4 @@
-"""Library."""
+"""Generate color gradients from RGB, HTML, and KML color inputs."""
 
 from importlib.metadata import PackageNotFoundError, version
 
