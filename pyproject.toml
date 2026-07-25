@@ -51,6 +51,9 @@ Issues = "https://github.com/lyle-schlueter/gradpyent/issues"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+gradpyent = ["py.typed"]
+
 [tool.pytest.ini_options]
 minversion = "6.0"
 addopts = "-ra -q"
