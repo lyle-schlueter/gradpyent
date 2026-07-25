@@ -122,7 +122,7 @@ class Gradient:
             series (Iterable): Numeric iterable (ints or floats).
             fmt (str): Output color format: "rgb" (default), "html", or "kml".
             opacity (float, optional): Opacity for KML, overrides constructor
-            value if set.
+                value if set.
 
         Returns:
             List: List of colors in the requested format, one for each series value.

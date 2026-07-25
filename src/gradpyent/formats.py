@@ -13,7 +13,8 @@ def get_verified_color(arg: str | RGB | Sequence[int]) -> RGB:
     """Convert an input value to an RGB instance.
 
     Supported input types are:
-        - str: color name or HTML/KML hexadecimal color
+        - str: named color, "rgb(r,g,b)" string, HTML hex ("#RRGGBB"), or
+          KML hex ("AABBGGRR")
         - RGB: color instance (returned as-is)
         - sequence of three integers: RGB tuple or list
 

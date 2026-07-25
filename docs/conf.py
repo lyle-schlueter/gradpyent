@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.abspath('../src'))
 # -- Project information -----------------------------------------------------
 
 project = 'Gradpyent'
-copyright = '2023, Lyle Schlueter'
+copyright = '2021-2026, Lyle Schlueter'
 author = 'Lyle Schlueter'
 
 # The full version, including alpha/beta/rc tags
