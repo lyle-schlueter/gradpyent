@@ -170,19 +170,6 @@ def _get_rgb_from_kml(code: str) -> RGB:
         raise ValueError(error) from exc
 
 
-def _verify_two_char_hex(code: str) -> bool:
-    """Verify if a string is a two character hex code.
-
-    Args:
-        code: hex string
-
-    Returns:
-        True if matched, else False
-
-    """
-    return bool(re.fullmatch(r"[0-9A-Fa-f]{2}", code))
-
-
 def _get_kml_from_rgb(rgb: RGB, opacity: float | None = 1.0) -> str:
     """Convert RGB to KML format.
 

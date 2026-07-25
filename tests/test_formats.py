@@ -7,7 +7,6 @@ from gradpyent.formats import (
     _get_kml_from_rgb,
     _get_rgb_from_html,
     _get_rgb_from_kml,
-    _verify_two_char_hex,
     format_color,
     get_verified_color,
 )
@@ -97,14 +96,6 @@ def test_get_rgb_from_kml_bad(bad_code):
 )
 def test_kml_round_trip(rgb):
     assert _get_rgb_from_kml(_get_kml_from_rgb(rgb)) == rgb
-
-
-@pytest.mark.parametrize(
-    "text,valid",
-    [("ff", True), ("00", True), ("GG", False), ("abc", False)],
-)
-def test_two_char_hex(text, valid):
-    assert _verify_two_char_hex(text) == valid
 
 
 def test_get_kml_from_rgb_and_html():
