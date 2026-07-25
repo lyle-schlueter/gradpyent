@@ -35,6 +35,16 @@ extensions = [
 napoleon_google_docstring = True
 napoleon_numpy_docstring = False
 
+# MyST settings: generate heading anchors so README.md's in-page
+# table-of-contents links (e.g. #installation) resolve when included.
+myst_heading_anchors = 2
+
+# README.md links to the repo's LICENSE file for GitHub/PyPI rendering;
+# it isn't a Sphinx doc, so MyST can't resolve it as a cross-reference.
+nitpick_ignore = [
+    ("myst", "LICENSE"),
+]
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 

@@ -88,7 +88,7 @@ input_list = [-5, 0, 5, 10]  # Values outside 0-1 range
     notebooks use (matplotlib, numpy, pandas)
 
 ## License
-This project is licensed under the terms of the MIT license. See the [LICENSE.md](LICENSE.md) file for details.
+This project is licensed under the terms of the MIT license. See the [LICENSE](LICENSE) file for details.
 
 ## Code Quality
 > ruff format src/ tests/
