@@ -35,6 +35,11 @@ extensions = [
 napoleon_google_docstring = True
 napoleon_numpy_docstring = False
 
+# Intersphinx settings: link type hints like Iterable/Any to Python's docs.
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3", None),
+}
+
 # MyST settings: generate heading anchors so README.md's in-page
 # table-of-contents links (e.g. #installation) resolve when included.
 myst_heading_anchors = 2

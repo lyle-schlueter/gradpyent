@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.1] - 2026-07-26
+### Added
+- `.github/dependabot.yml` for `github-actions` and `pip` ecosystem
+  updates (weekly), to catch version drift automatically.
+- Specific Python version classifiers (3.10-3.14) alongside the
+  generic "Python :: 3" classifier.
+- README badges: CI status, PyPI version, Python versions, license.
+
+### Fixed
+- `sphinx.ext.intersphinx` was declared as a Sphinx extension but had
+  no mapping configured, making it a no-op. Added a mapping to
+  Python's own docs.
+
 ## [0.10.0] - 2026-07-25
 ### Fixed
 - KML string decoding swapped the red and blue channels, so a color

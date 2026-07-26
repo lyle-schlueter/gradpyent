@@ -1,5 +1,10 @@
 # Gradpyent, a Python Gradient Generator
 
+[![Tests](https://github.com/lyle-schlueter/gradpyent/actions/workflows/tests.yml/badge.svg)](https://github.com/lyle-schlueter/gradpyent/actions/workflows/tests.yml)
+[![PyPI version](https://img.shields.io/pypi/v/gradpyent.svg)](https://pypi.org/project/gradpyent/)
+[![Python versions](https://img.shields.io/pypi/pyversions/gradpyent.svg)](https://pypi.org/project/gradpyent/)
+[![License](https://img.shields.io/pypi/l/gradpyent.svg)](LICENSE)
+
 Gradpyent is a Python package for generating color gradients based on list-like inputs and start/end color values. The generated gradients are ideal for data visualization, user interfaces, or anywhere you want to convert a list of values into a color gradient.
 
 This package allows you to specify colors in a variety of formats including RGB, HTML, and KML, giving you the flexibility to match your specific needs. 
